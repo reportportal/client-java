@@ -3,6 +3,10 @@
 ## [Unreleased]
 ### Changed
 - Jackson version updated to `2.22.3` to address vulnerabilities, by @HardNorth
+- `MarkdownUtils.asCode` no longer adds the `!!!MARKDOWN_MODE!!!` prefix, by @DzmitryHumianiuk
+
+### Deprecated
+- `MarkdownUtils.asMarkdown` and `MarkdownUtils.MARKDOWN_MODE`: the markdown prefix is no longer needed, by @DzmitryHumianiuk
 
 ## [5.4.15]
 ### Fixed

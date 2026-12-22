@@ -42,13 +42,19 @@ public class MarkdownUtilsTest {
 	//@formatter:on
 
 	@Test
+	@SuppressWarnings("deprecation")
 	public void asMarkdown() {
-		assertThat("Incorrect markdown prefix", MarkdownUtils.asMarkdown("hello"), equalTo("!!!MARKDOWN_MODE!!!hello"));
+		assertThat("Message should be returned unchanged", MarkdownUtils.asMarkdown("hello"), equalTo("hello"));
 	}
 
 	@Test
 	public void toMarkdownScript() {
-		assertThat("Incorrect markdown prefix", asCode("groovy", "hello"), equalTo("!!!MARKDOWN_MODE!!!```groovy\nhello\n```"));
+		assertThat("Incorrect code block", asCode("groovy", "hello"), equalTo("```groovy\nhello\n```"));
+	}
+
+	@Test
+	public void toMarkdownScriptNoLanguage() {
+		assertThat("Incorrect code block", asCode(null, "hello"), equalTo("```\nhello\n```"));
 	}
 
 	@Test
