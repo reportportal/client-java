@@ -30,6 +30,12 @@ import static java.util.Optional.ofNullable;
  */
 public class MarkdownUtils {
 
+	/**
+	 * Legacy markdown marker. Kept so that code which strips it from old messages still compiles.
+	 *
+	 * @deprecated the marker is no longer added to log messages
+	 */
+	@Deprecated
 	public static final String MARKDOWN_MODE = "!!!MARKDOWN_MODE!!!";
 	private static final String NEW_LINE = "\n";
 	public static final String ONE_SPACE = "\u00A0";
@@ -47,14 +53,17 @@ public class MarkdownUtils {
 	}
 
 	/**
-	 * Adds special prefix to make log message being processed as markdown
+	 * Returns the message unchanged. The markdown marker is no longer needed: the log view renders markdown when the user
+	 * turns on its markdown mode, and readers ignore the marker.
 	 *
 	 * @param message Message
-	 * @return Message with markdown marker
+	 * @return The same message
+	 * @deprecated the markdown marker is no longer needed, log the message as is
 	 */
+	@Deprecated
 	@Nonnull
 	public static String asMarkdown(@Nonnull String message) {
-		return MARKDOWN_MODE.concat(message);
+		return message;
 	}
 
 	/**
@@ -66,7 +75,7 @@ public class MarkdownUtils {
 	 */
 	@Nonnull
 	public static String asCode(@Nullable String language, @Nullable String script) {
-		return asMarkdown("```" + ofNullable(language).orElse("") + NEW_LINE + script + NEW_LINE + "```");
+		return "```" + ofNullable(language).orElse("") + NEW_LINE + script + NEW_LINE + "```";
 	}
 
 	private static List<Integer> calculateColSizes(@Nonnull List<List<String>> table) {
